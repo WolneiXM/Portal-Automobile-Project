@@ -12,6 +12,7 @@ use App\Http\Controllers\ProjectReportController;
 use App\Http\Controllers\InsuranceReportController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\ChangePasswordController;
+use App\Http\Controllers\PatternEditorController;
 use App\Http\Middleware\EnsureTwoFactorEnabled;
 use App\Http\Middleware\NoCacheMiddleware;
 use App\Http\Middleware\EnsureTwoFactorSetup;
@@ -43,6 +44,12 @@ Route::middleware(['auth', EnsureTwoFactorEnabled::class, NoCacheMiddleware::cla
         Route::resource('insurances', App\Http\Controllers\InsuranceController::class);
         Route::resource('projects', App\Http\Controllers\ProjectController::class);
         Route::resource('trip-details', App\Http\Controllers\TripDetailController::class);
+
+        Route::prefix('projects/{project}/pattern')->name('pattern.')->group(function () {
+            Route::get('/upload', [PatternEditorController::class, 'upload'])->name('upload');
+            Route::get('/editor', [PatternEditorController::class, 'editor'])->name('editor');
+            Route::get('/settings', [PatternEditorController::class, 'settings'])->name('settings');
+        });
     });
     // Routes for password change
     Route::get('/password/change', [App\Http\Controllers\Auth\ChangePasswordController::class, 'showChangePasswordForm'])->name('password.change');

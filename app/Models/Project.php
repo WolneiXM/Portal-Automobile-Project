@@ -15,8 +15,14 @@ class Project extends Model
         'address',
         'project_status_id',
         'country_id',
+        'pattern_image_path',
+        'pattern_settings',
     ];
 
+
+    protected $casts = [
+        'pattern_settings' => 'array',
+    ];
     public function projectStatus()
     {
         return $this->belongsTo(ProjectStatus::class);
@@ -36,4 +42,15 @@ class Project extends Model
     {
         return $this->hasMany(Trip::class);
     }
+    public function patternParts()
+    {
+        return $this->hasMany(PatternPart::class);
+    }
+
+    public function patternPartVersions()
+    {
+        return $this->hasMany(PatternPartVersion::class);
+    }
+
 }
+
